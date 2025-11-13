@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Contact — ShoeStore</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Page background and text color */
+    html, body { margin:0; padding:0; background:#ffffff; color:#000000; }
+
+    .form-card { max-width:720px; padding:18px; border-radius:12px; background:#ffffff; border:1px solid #e6e6e6; box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+    .form-row { margin-bottom:12px; }
+    label { display:block; font-weight:600; margin-bottom:6px; color: #111; }
+    input[type="text"], input[type="password"], textarea, select { width:100%; padding:10px; border-radius:8px; border:1px solid #d9d9d9; background:#ffffff; color:#111; }
+    input[type="text"]::placeholder, input[type="password"]::placeholder, textarea::placeholder { color:#777; }
+    .error { color:#d23; font-size:13px; }
+  </style>
+</head>
+<body>
+  <main class="main-container">
+    <h1>Contact / Join Waitlist</h1>
+    <div class="form-card">
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required minlength="3" placeholder="Your full name">
+          <div class="error" id="err-name"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required minlength="6" placeholder="Choose a password">
+          <div class="error" id="err-pass"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell us what you're looking for..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label>Interested In</label>
+          <input type="radio" id="int1" name="interest" value="sneakers" checked><label for="int1" style="display:inline;margin-left:6px;">Sneakers</label>
+          <input type="radio" id="int2" name="interest" value="running" style="margin-left:12px;"><label for="int2" style="display:inline;margin-left:6px;">Running</label>
+        </div>
+
+        <div class="form-row">
+          <label>Preferences</label>
+          <input type="checkbox" id="pref1" name="pref" value="vegan"><label for="pref1" style="display:inline;margin-left:6px;">Vegan</label>
+          <input type="checkbox" id="pref2" name="pref" value="wide" style="margin-left:12px;"><label for="pref2" style="display:inline;margin-left:6px;">Wide Fit</label>
+        </div>
+
+        <div class="form-row">
+          <label for="size">Size</label>
+          <select id="size" name="size">
+            <option value="">Select size</option>
+            <option>6</option>
+            <option>7</option>
+            <option>8</option>
+            <option>9</option>
+            <option>10</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <button type="submit" class="nav-link" style="border:none; padding:10px 14px;">Submit</button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        let ok = true;
+        const name = document.getElementById('name');
+        const pass = document.getElementById('password');
+        document.getElementById('err-name').textContent = '';
+        document.getElementById('err-pass').textContent = '';
+        if(name.value.trim().length < 3){ document.getElementById('err-name').textContent = 'Name must be at least 3 characters'; ok=false; }
+        if(pass.value.length < 6){ document.getElementById('err-pass').textContent = 'Password must be at least 6 characters'; ok=false; }
+        if(!ok) return;
+        alert('Form submitted — thanks! (Demo)');
+        form.reset();
+      });
+    </script>
+  </main>
+</body>
+</html>

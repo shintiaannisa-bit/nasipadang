@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>MbudStore — Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+      /* Prevent horizontal scrolling and offset content so it doesn't sit under the fixed nav */
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden; /* prevent horizontal scroll */
+        background: #ffffff; /* page background set to white */
+        color: #000000; /* default text color set to white */
+      }
+
+      .main-container {
+        box-sizing: border-box;
+        margin-left: 260px; /* offset to match nav width */
+        padding: 24px;
+        /* Ensure inherited text color applies here as well */
+        color: inherit;
+      }
+
+      .marquee { font-size:18px; padding:6px 10px; border-radius:8px; display:inline-block; background:rgba(255,255,255,0.03); }
+      .history { margin-top:18px; }
+
+      /* Hero background image with dark overlay for readability */
+      .header-hero {
+        background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.25)), url('images/background1.jpg') center/cover no-repeat;
+        color: #ffffff;
+        padding: 48px 0;
+      }
+
+      .header-hero .brand,
+      .header-hero p,
+      .header-hero .marquee,
+      .header-hero .nav-link { color: #ffffff; }
+
+    /* NOTE: white text on white background is unreadable. If you actually want white background,
+      consider using a dark text color like #111 or keep white text but change background to dark. */
+    </style>
+  </head>
+  <body>
+    <main class="main-container">
+      <section class="header-hero section" id="hero">
+        <div class="center">
+          <div>
+            <h1 class="brand">MbudStore</h1>
+            <p class="marquee" style="display:block; margin-bottom:12px;">Modern black and white theme sneaker Collection</p>
+            <p>Welcome to <strong>MbudStore</strong>. We addict and collect high-quality sneakers and casual everyday pairs since our founding.</p>
+            <a href="sneakers.html" target="mainFrame" class="nav-link" style="display:inline-block; margin-top:14px;">Browse Sneakers Here →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about-brief">
+        <h2>Our History</h2>
+        <p class="history">MbudStore started as a small sneaker collection in 2019. Our motto is if you need a pair of shoes, then MbudStore is here.
+
+        </p>
+      </section>
+
+      <!--  <section class="section" id="highlights"> -->
+        <!-- <h2>Highlights</h2> -->
+        <!-- <ol> -->
+          <!-- <li>Handpicked designs from trusted makers</li> -->
+          <!-- <li>Quality-first production</li> -->
+          <!-- <li>Free returns & fast delivery</li> -->
+        <!-- </ol> -->
+        <!-- <ul> -->
+          <!-- <li>Exclusive drops</li> -->
+          <!-- <li>Member discounts</li> -->
+        <!-- </ul> -->
+      <!-- </section> -->
+
+      <section class="section" id="preview">
+        <h2>Featured</h2>
+        <div class="shoe-grid">
+          <div class="shoe-card">
+            <img src="images/placeholder1.jpg" alt="Shoe A">
+            <div class="shoe-info">
+              <div class="shoe-title">Nike Air Jordan 1 High OG "Pro Green"</div>
+              <div class="shoe-price">$110</div>
+            </div>
+          </div>
+
+          <div class="shoe-card">
+            <img src="images/placeholder2.jpg" alt="Shoe B">
+            <div class="shoe-info">
+              <div class="shoe-title">Converse "Chuck Taylor All-Star" X Coca-Cola Chuck 70</div>
+              <div class="shoe-price">$130</div>
+            </div>
+          </div>
+
+          <div class="shoe-card">
+            <img src="images/placeholder3.jpg" alt="Shoe C">
+            <div class="shoe-info">
+              <div class="shoe-title">Adidas Yeezy Boost 350 V2 "Marsh"</div>
+              <div class="shoe-price">$172</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) e.target.classList.add('visible');
+        });
+      }, {threshold:0.18});
+      document.querySelectorAll('.section').forEach(s=>io.observe(s));
+
+      document.querySelectorAll('a.nav-link').forEach(a=>{
+        a.addEventListener('click', ()=>{
+          document.body.style.transition = 'transform 350ms ease';
+          document.body.style.transform = 'scale(0.995)';
+          setTimeout(()=> document.body.style.transform = 'scale(1)', 300);
+        });
+      });
+    </script>
+  </body>
+</html>

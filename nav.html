@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Menu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+      /* Make nav fixed in place, prevent horizontal scroll and allow vertical scrolling if content overflows */
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow-x: hidden; /* prevent horizontal scroll on the page */
+      }
+
+      .nav-body { /* ensure body doesn't allow horizontal scrolling */
+        overflow-x: hidden;
+      }
+
+      .nav-wrap {
+        box-sizing: border-box;
+        padding: 10px;
+        width: 260px; /* fixed width for the nav */
+        height: 100vh; /* full viewport height */
+        position: fixed; /* stay in place */
+        left: 0;
+        top: 0;
+        overflow-y: auto; /* allow vertical scrolling inside nav if needed */
+        overflow-x: hidden; /* prevent horizontal scrolling inside nav */
+        background: #303030; /* ensure background covers content */
+        border-right: 1px solid #e5e5e5;
+      }
+    </style>
+  </head>
+  <body class="nav-body">
+    <div class="nav-wrap">
+      <h2 class="brand" style="margin-top:0;">MbudStore</h2>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="home.html" target="mainFrame" class="nav-link">Home</a></li>
+          <li><a href="about.html" target="mainFrame" class="nav-link">About</a></li>
+          <li><a href="contact.html" target="mainFrame" class="nav-link">Contact</a></li>
+          <li class="nav-divider">Categories</li>
+          <li><a href="sneakers.html" target="mainFrame" class="nav-link">Nike</a></li>
+          <li><a href="running.html" target="mainFrame" class="nav-link">Converse</a></li>
+          <li><a href="casual.html" target="mainFrame" class="nav-link">Adidas</a></li>
+        </ul>
+      </nav>
+      <footer class="nav-foot">&copy; <span id="year"></span> Copyright - MbudStore</footer>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
